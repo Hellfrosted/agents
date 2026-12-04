@@ -13,8 +13,6 @@ sources:
     resource: repo://lessons/0001-prompting-for-codex-skills.html
   - id: openwiki-source-9c7448bd1a45150e267e7b46
     resource: repo://reference/skill-prompting-checklist.html
-  - id: openwiki-source-923b5f957ed14536b821b731
-    resource: repo://skills/shared-agent-protocol/SKILL.md
 generated: { by: "pi", at: "2026-11-18T13:14:44.411Z" }
 ---
 
@@ -24,12 +22,8 @@ Start with the relevant `SKILL.md` for invocation rules and workflow limits:
 
 | Task | Source |
 | --- | --- |
-| Turn rough intent into a Codex implementation ticket or handoff | [Task Brief](../../skills/task-brief/SKILL.md) |
-| Audit confidence or stress-test a proposed strategy on request | [Confidence Loop](../../skills/confidence-loop/SKILL.md) |
 | Review a diff for reuse, consistency, or unnecessary abstractions | [Code Refactor Review](../../skills/code-refactor-review/SKILL.md) |
-| Plan an explicit Evo optimization campaign | [Evo End to End](../../skills/evo-end-to-end/SKILL.md) and its [operational reference](../../skills/evo-end-to-end/REFERENCE.md) |
 
-[Shared Agent Protocol](../../skills/shared-agent-protocol/SKILL.md) is an internal reference for entrypoint skills, covering delegation, reviewer roles, approvals, and bounded loops.
 
 ## Edit a skill
 
