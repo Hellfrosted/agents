@@ -18,47 +18,72 @@ description: >-
 
 Verified against upstream pi-autoresearch v2.4.0 (2026-12-04) and OpenCode
 v2.4.5. The engine is a single dependency-free Python MCP server
-(`server.py` beside this skill) — no JavaScript/TypeScript anywhere.
+(`server.py` beside this skill); the only TypeScript is the thin plugin
+shim (`plugin.ts`) that wires it into OpenCode.
 
 ## Install
 
-Three pieces (source of truth: this skill directory):
+**Recommended — plugin (one line, pi-style).** The plugin shim (`plugin.ts`
+beside this file — the only TypeScript in the port, ~15 lines of wiring)
+registers the MCP server, this skill, and the `/autoresearch` command with
+OpenCode. All engine logic stays in the dependency-free Python server
+(`server.py`).
 
-1. **MCP server** — add to `opencode.json(c)` (project or
-   `~/.config/opencode/opencode.json`):
+Once published to npm:
 
-   ```jsonc
-   {
-     "mcp": {
-       "servers": {
-         "autoresearch": {
-           "type": "local",
-           "protocol": "legacy",
-           "codemode": false,
-           "command": ["python", "/abs/path/to/skills/autoresearch/server.py"]
-         }
-       }
-     }
-   }
-   ```
+```bash
+opencode plugin add opencode-autoresearch
+```
 
-   Tools appear as `autoresearch_experiment_set`, `autoresearch_experiment`,
-   `autoresearch_status`, `autoresearch_clear`. `protocol: "legacy"` skips
-   OpenCode's 2026-07-28 probe (faster, deterministic startup).
-2. **Skill** — copy this directory to `~/.config/opencode/skills/autoresearch/`
-   (loads as `@autoresearch`).
-3. **Command** — copy `commands/autoresearch.md` from this directory to
-   `~/.config/opencode/commands/autoresearch.md` (provides `/autoresearch`).
+Until then (or straight from a local clone), add one entry to `plugins` in
+`~/.config/opencode/opencode.json` (or a project's `opencode.json(c)`),
+pointing at this directory in your clone:
+
+```jsonc
+{
+  "plugins": [
+    "E:/path/to/agents-toolkit/skills/autoresearch"
+  ]
+}
+```
+
+(Windows: use the clone's absolute path with forward slashes, as above.)
 
 Verify: `python server.py --self-test` (end-to-end in a temp git repo), then
-`/mcps` shows `autoresearch` connected. Requirements: Python 3.10+, git, and
-`bash` on PATH (Git for Windows or WSL; on Windows the server prefers Git
-Bash automatically — set `AUTORESEARCH_BASH` to override).
+`opencode mcp list` shows `autoresearch` connected and `/mcps` agrees.
+Requirements: Python 3.10+ (`python` on Windows, `python3` elsewhere — the
+shim picks per-OS), git, and `bash` on PATH (Git for Windows or WSL; on
+Windows the server prefers Git Bash automatically — set
+`AUTORESEARCH_BASH` to override).
 
-Uninstall: remove the `autoresearch` MCP entry, delete
-`~/.config/opencode/skills/autoresearch/` and
-`~/.config/opencode/commands/autoresearch.md`. Existing `.auto/` sessions are
-untouched (and remain readable by pi-autoresearch).
+Update: `git pull` in the clone — the plugin loads straight from the clone,
+no re-copying. Uninstall: `opencode plugin remove autoresearch` (or delete
+the `plugins` entry). Existing `.auto/` sessions are untouched (and remain
+readable by pi-autoresearch).
+
+**Manual fallback** (no plugin): copy this directory to
+`~/.config/opencode/skills/autoresearch/`, copy `commands/autoresearch.md`
+to `~/.config/opencode/commands/autoresearch.md`, and register the MCP
+server directly:
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "autoresearch": {
+        "type": "local",
+        "protocol": "legacy",
+        "codemode": false,
+        "command": ["python", "/abs/path/to/skills/autoresearch/server.py"]
+      }
+    }
+  }
+}
+```
+
+Tools appear as `autoresearch_experiment_set`, `autoresearch_experiment`,
+`autoresearch_status`, `autoresearch_clear`. `protocol: "legacy"` skips
+OpenCode's 2026-07-28 probe (faster, deterministic startup).
 
 ## Tools
 

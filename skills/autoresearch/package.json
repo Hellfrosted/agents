@@ -1,0 +1,26 @@
+{
+  "name": "opencode-autoresearch",
+  "version": "2.4.0",
+  "description": "Autonomous experiment loop for OpenCode (port of pi-autoresearch v2.4.0). Python MCP engine plus skill and /autoresearch command, wired up by a thin plugin shim.",
+  "type": "module",
+  "exports": {
+    ".": "./plugin.ts"
+  },
+  "files": [
+    "plugin.ts",
+    "server.py",
+    "SKILL.md",
+    "commands/autoresearch.md",
+    "finalize.sh"
+  ],
+  "keywords": [
+    "opencode",
+    "plugin",
+    "autoresearch",
+    "pi-autoresearch"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
