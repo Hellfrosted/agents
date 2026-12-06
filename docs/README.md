@@ -9,6 +9,7 @@ Focused docs for the scripts, skills, and operator workflows in this repository.
 | Hook guardrails | [hook-guardrails.md](hook-guardrails.md) | WSL shell footgun guardrails, repo-local Impeccable hook adapter, install shape, and focused verification. |
 | Visualization and Agent-Native boundary | [agent-native-boundary.md](agent-native-boundary.md) | What built-in Codex visualization and BuilderIO/Agent-Native skills own, and what remains in this repo. |
 | Maintainer guide | [maintainer-guide.md](maintainer-guide.md) | Source-first workflow, common checks, install freshness checks, and design rationale. |
+| Autoresearch (OpenCode port) | [../skills/autoresearch/SKILL.md](../skills/autoresearch/SKILL.md) | pi-autoresearch v2.4-compatible autonomous experiment loop for OpenCode: Python MCP engine (`server.py`), skill workflow, `/autoresearch` command, and finalize script. Same `.auto/` session files and log format as pi, so sessions can start, pause, resume, and finalize from either harness. |
 
 ## Root Context
 
