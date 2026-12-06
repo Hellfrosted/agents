@@ -29,15 +29,20 @@ registers the MCP server, this skill, and the `/autoresearch` command with
 OpenCode. All engine logic stays in the dependency-free Python server
 (`server.py`).
 
-Once published to npm:
+From GitHub (no npm account or publishing needed) — the installer accepts a
+git specifier; `#path:` selects this directory inside the monorepo:
 
 ```bash
-opencode plugin add opencode-autoresearch
+opencode plugin add "git+https://github.com/Hellfrosted/agents.git#path:skills/autoresearch"
 ```
 
-Until then (or straight from a local clone), add one entry to `plugins` in
-`~/.config/opencode/opencode.json` (or a project's `opencode.json(c)`),
-pointing at this directory in your clone:
+That is the whole install (adds the entry to your global config and installs
+the package). Update any time with `opencode plugin update autoresearch`;
+uninstall with `opencode plugin remove autoresearch`.
+
+Development alternative — load straight from a local clone by adding one
+entry to `plugins` in `~/.config/opencode/opencode.json` (or a project's
+`opencode.json(c)`):
 
 ```jsonc
 {
@@ -48,6 +53,7 @@ pointing at this directory in your clone:
 ```
 
 (Windows: use the clone's absolute path with forward slashes, as above.)
+Or, once published to npm: `opencode plugin add opencode-autoresearch`.
 
 Verify: `python server.py --self-test` (end-to-end in a temp git repo), then
 `opencode mcp list` shows `autoresearch` connected and `/mcps` agrees.
@@ -56,10 +62,8 @@ shim picks per-OS), git, and `bash` on PATH (Git for Windows or WSL; on
 Windows the server prefers Git Bash automatically — set
 `AUTORESEARCH_BASH` to override).
 
-Update: `git pull` in the clone — the plugin loads straight from the clone,
-no re-copying. Uninstall: `opencode plugin remove autoresearch` (or delete
-the `plugins` entry). Existing `.auto/` sessions are untouched (and remain
-readable by pi-autoresearch).
+Existing `.auto/` sessions are untouched by install/update/uninstall (and
+remain readable by pi-autoresearch).
 
 **Manual fallback** (no plugin): copy this directory to
 `~/.config/opencode/skills/autoresearch/`, copy `commands/autoresearch.md`
