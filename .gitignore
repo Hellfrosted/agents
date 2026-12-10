@@ -1,3 +1,6 @@
 !skills/**/templates/agents.md
 /dist/
 __pycache__/
+
+# Windows Explorer folder metadata
+desktop.ini
