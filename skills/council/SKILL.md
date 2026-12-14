@@ -19,7 +19,7 @@ seat that actually ran. When no seat can run, say so and report the single-famil
 result rather than implying a council happened.
 
 Use this when independent cross-family judgement or a quantified confidence decision
-is needed. For a single-model reuse and slop pass, use `code-refactor-review` instead.
+is needed.
 
 Aliases: `sol loop` and `confidence loop` / `$confidence-loop` mean this skill.
 If the user names a single model, or no multi-model route exists, run single-family
