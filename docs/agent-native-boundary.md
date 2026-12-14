@@ -30,8 +30,7 @@ repository just to customize routine behavior.
 
 This repository still owns:
 
-- repo-owned local skills under `skills/`, such as Council and Code Refactor
-  Review.
+- repo-owned local skills under `skills/`, such as Architect and Autoresearch.
 
 ## Change Rule
 
