@@ -1,6 +1,10 @@
 ---
 name: figure-it-out
-description: "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Use for /figure-it-out or 'figure it out'."
+description: >-
+  Design an auditable playbook when no narrower one fits: a large migration, an
+  ambitious multi-part change, or work a human reviews after stepping away. Use
+  when the user says 'figure it out' or when the work needs a plan a human can
+  audit later.
 disable-model-invocation: true
 ---
 

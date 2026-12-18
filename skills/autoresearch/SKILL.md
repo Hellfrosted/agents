@@ -1,15 +1,11 @@
 ---
 name: autoresearch
 description: >-
-  Set up and run an autonomous experiment loop for any optimization target in
-  OpenCode: gather what to optimize, configure the session with the
-  autoresearch MCP tools, then loop edit → experiment → keep/discard forever.
-  Use when asked to "run autoresearch", "optimize X in a loop", "set up
-  autoresearch for X", "start experiments", or to pause, resume, finalize,
-  clear, export, or check status of an existing autoresearch session. This is
-  a port of pi-autoresearch v2.4.0 (same .auto/ session files and log format —
-  a session can be started, paused, resumed, and finalized from either pi or
-  OpenCode).
+  Set up and run an autonomous experiment loop for an optimization target in
+  OpenCode: choose a metric, try changes, and keep what works. Use when the user
+  asks to run autoresearch, optimize something in a loop, start experiments, or
+  pause, resume, finalize, clear, export, or check status on an existing
+  session.
 ---
 
 # Autoresearch (OpenCode port of pi-autoresearch v2.4.0)

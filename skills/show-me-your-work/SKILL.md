@@ -1,6 +1,10 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away."
+description: >-
+  Keep a reviewable decision trail for long-running or unattended work: a TSV
+  log with one row per decision (what, why, evidence, result). Use when the
+  user says 'show me your work', or for autonomous, multi-phase, or long-running
+  work a human reviews after stepping away.
 disable-model-invocation: true
 ---
 

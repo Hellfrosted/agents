@@ -1,6 +1,10 @@
 ---
 name: be-thorough
-description: "Be thorough, bold, and abstract; sharpen first. Use for /be-thorough."
+description: >-
+  Analyze thoroughly, act boldly, and work from the invariant before the
+  instance, sharpening the task first. Use when the user says 'be thorough',
+  'go deep', or 'extra bold', or asks for abstract thinking or deeper analysis
+  before acting.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,9 @@
 ---
 name: firecrawl-local
-description: "Fetch web pages, map a site, crawl sections, or search the web with Firecrawl Local, through its MCP tools or CLI."
+description: >-
+  Fetch web pages, map a site, crawl sections, or search the web with Firecrawl
+  Local. Use when the user asks to scrape or read a URL, map or crawl a site,
+  search the web, or use Firecrawl.
 disable-model-invocation: true
 ---
 
