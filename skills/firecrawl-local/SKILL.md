@@ -6,6 +6,10 @@ disable-model-invocation: true
 
 Firecrawl Local fetches pages on this machine and returns clean markdown; JavaScript pages render through local Chrome. It has two front ends: the Firecrawl MCP tools when the host exposes them, and the `firecrawl-local` CLI.
 
+## OpenWiki first for repository knowledge
+
+When the question is about a repository that has an `openwiki/` wiki, search that wiki before scraping the web: `openwiki_search`, then `openwiki_read` for the matching sections; `openwiki_list_workspaces` or `openwiki_list_wikis` when workspace membership is unknown. Use Firecrawl for live pages the wiki does not cover, or when OpenWiki retrieval tools are not available.
+
 ## Pick the interface
 
 - **MCP tools available** (`firecrawl_scrape`, `firecrawl_map`, `firecrawl_crawl`, `firecrawl_check_crawl_status`, `firecrawl_search`, ...): use them. They return structured results directly, with no shell quoting.
@@ -48,6 +52,7 @@ firecrawl-local crawl https://example.com --include '^/docs/' --exclude '/change
 
 ## Checklist
 
+- OpenWiki checked first when the task is about a repository wiki.
 - Interface choice made: MCP when exposed, CLI otherwise or for CLI-only flags.
 - Cloud commands (`search`, `find-tools`, `data`, `login`) used only when needed.
 - Crawl output written to a scratch directory or the folder the user named.
