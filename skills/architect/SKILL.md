@@ -5,7 +5,6 @@ description: >-
   in the loop while implementation fills them in. Use when the user asks to
   architect or design a change, or when jumping to code would lock in the wrong
   shape.
-disable-model-invocation: true
 ---
 
 Design before implementing. Sketch types, signatures, class shapes and module

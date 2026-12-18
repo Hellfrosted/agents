@@ -5,7 +5,6 @@ description: >-
   log with one row per decision (what, why, evidence, result). Use when the
   user says 'show me your work', or for autonomous, multi-phase, or long-running
   work a human reviews after stepping away.
-disable-model-invocation: true
 ---
 
 Keep one canonical decision log: a single TSV file, one row per decision.

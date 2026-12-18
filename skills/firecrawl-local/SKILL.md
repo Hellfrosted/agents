@@ -4,7 +4,6 @@ description: >-
   Fetch web pages, map a site, crawl sections, or search the web with Firecrawl
   Local. Use when the user asks to scrape or read a URL, map or crawl a site,
   search the web, or use Firecrawl.
-disable-model-invocation: true
 ---
 
 Firecrawl Local fetches pages on this machine and returns clean markdown; JavaScript pages render through local Chrome. It has two front ends: the Firecrawl MCP tools when the host exposes them, and the `firecrawl-local` CLI.

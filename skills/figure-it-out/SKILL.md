@@ -5,7 +5,6 @@ description: >-
   ambitious multi-part change, or work a human reviews after stepping away. Use
   when the user says 'figure it out' or when the work needs a plan a human can
   audit later.
-disable-model-invocation: true
 ---
 
 When no narrower playbook fits, design one. The first deliverable is the
